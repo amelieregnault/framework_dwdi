@@ -12,7 +12,7 @@ class ProductRepository extends Repository
 {
 
     // FIXME: Trouver un moyen pour que ce soit automatique
-    protected string $associatedClass = Product::class;
+   protected string $associatedClass = Product::class; 
     
     public function getTotal(): int{
         $sql = "SELECT COUNT(*) As total FROM product";

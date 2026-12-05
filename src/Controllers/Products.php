@@ -87,7 +87,7 @@ class Products extends Controller
     {
         $product = $this->getProduct($id);
 
-        if ($this->request->server["REQUEST_METHOD"] === "POST"){
+        if ($this->request->server["REQUEST_METHOD"] === "POST") {
             $this->repository->delete($product);
             return $this->redirect("/products/index");
         }
