@@ -1,30 +1,35 @@
 <?php
-
 declare(strict_types=1);
 
 namespace Framework;
 
 class Session
 {
-    private array $session;
 
     public function __construct()
     {
-        session_start();
-        $this->session = $_SESSION;
+
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
     }
 
     public function set(mixed $key, mixed $value): void
     {
-        $this->session[$key] = $value;
+        $_SESSION[$key] = $value;
     }
 
     public function get(mixed $key): mixed
     {
-        if (!array_key_exists($key, $this->session)) {
+        if (!array_key_exists($key, $_SESSION)) {
             return false;
         }
-        return $this->session[$key];
+        return $_SESSION[$key];
+    }
+
+    public function remove(mixed $key): void
+    {
+        unset($_SESSION[$key]);
     }
     
 }

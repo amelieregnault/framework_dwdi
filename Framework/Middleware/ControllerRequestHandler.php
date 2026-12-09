@@ -21,6 +21,7 @@ class ControllerRequestHandler implements RequestHandlerInterface
     public function handle(Request $request): Response
     {
         $this->controller->setRequest($request);
+        $this->controller->setSession(new \Framework\Session());
         return ($this->controller)->{$this->action}(...$this->args);
     }
 }

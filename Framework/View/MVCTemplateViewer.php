@@ -81,6 +81,9 @@ class MVCTemplateViewer implements TemplateViewerInterface
     {
         return preg_replace_callback('#{%\s*(.*?)\s*%}#s', function (array $match): string {
             $tag = trim($match[1]);
+            if (preg_match('/^if\s+([A-Za-z_]\w*)\s+is defined$/s', $tag, $m)) {
+                return '<?php if (!empty('. $this->parseExpression($m[1]). ')): ?>';
+            }
             if (preg_match('/^if\s+(.+)$/s', $tag, $m)) {
                 return '<?php if (' . $this->parseExpression($m[1]) . '): ?>';
             }

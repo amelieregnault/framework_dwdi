@@ -1,10 +1,12 @@
 <?php
 
 $router = new Framework\Router();
-$router->add("/{controller}/{id:\d+}/destroy", ["action" => "destroy", "method"=>"post"]);
-$router->add("/{controller}/{id:\d+}/show", ["action" => "show", "middleware"=>"message|message"]);
-$router->add("/{controller}/{id:\d+}/{action}");
-$router->add("/{controller}/{action}");
+$router->add("/login", ["controller" => "login", "action" => "index"]);
+$router->add("/login/check", ["controller" => "login", "action" => "check", "method"=>"post"]);
+$router->add("/{controller}/{id:\d+}/destroy", ["action" => "destroy", "method"=>"post", "middleware" => "login"]);
+$router->add("/{controller}/{id:\d+}/{action}", ["middleware" => "login"]);
+$router->add("/{controller}/{action}", ["middleware" => "login"]    );
+
 $router->add("/", ["controller" => "home", "action" => "index"]);
 
 return $router;
