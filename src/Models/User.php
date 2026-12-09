@@ -12,7 +12,6 @@ class User extends Model
     private string $password = "";
     private string $roles = "";
 
-    private array $rolesList = [];
 
     public function validate(): bool
     {
@@ -57,15 +56,12 @@ class User extends Model
 
     public function getRoles(): array
     {
-        $this->rolesList = explode(",", $this->roles);
-        return $this->rolesList;
+        return explode(",", $this->roles);
     }
 
     public function addRoles(string $role): self
     {
-        $this->rolesList[] = $role;
-        $this->roles =implode(",", $this->rolesList);
-
+        $this->roles .= "," . $role;
         return $this;
     }
 }

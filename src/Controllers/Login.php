@@ -23,13 +23,13 @@ class Login extends Controller
             return $this->response;
         }
 
+        $error = null;
         if ($this->session->get("error")) {
             $error = $this->session->get("error");
             $this->session->remove("error");
-            return $this->view("Login/index.mvc.php", ["error" => $error]);
         }
         
-        return $this->view("Login/index.mvc.php", ["error" => null]);
+        return $this->view("Login/index.mvc.php", ["error" => $error]);
     }
 
     public function check(): Response
